@@ -8,13 +8,13 @@ def gini_impurity(y):
     :param y: List of class labels
     :return: Gini Impurity rounded to three decimal places
     """
-    
+
+    y= np.array(y)
     total= len(y)
-    
-    _,counts= np.unique(y, return_counts=True)
 
+    vars, counts= np.unique(y, return_counts=True)    
     probs= counts/total
-
-    val= 1 - np.sum( probs ** 2)
+    purity= np.sum(probs**2)
+    val= 1-purity
 
     return round(val,3)
